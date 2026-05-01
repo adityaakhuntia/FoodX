@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodX</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;900&family=Syne:wght@400;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdf0f4;
+            --bg2: #fae6ed;
+            --pink: #f4a7c0;
+            --pink2: #e87fa8;
+            --pink3: #f9d0df;
+            --pink4: #fce8f0;
+            --rose: #e8567a;
+            --rose2: #c93a60;
+            --glass: rgba(255, 255, 255, 0.52);
+            --glass2: rgba(255, 255, 255, 0.78);
+            --border: rgba(244, 167, 192, 0.38);
+            --border2: rgba(232, 87, 122, 0.22);
+            --text: #2d1a24;
+            --text2: #7a4a5e;
+            --text3: #b07a90;
+            --shadow: rgba(232, 87, 122, 0.14);
+            --shadow2: rgba(244, 167, 192, 0.38);
+            --green: #34c98a;
+            --amber: #f5a623;
+            --blue: #6ab4f5;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            cursor: none
+        }
+
+        /* CURSOR */
+        #cur {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--rose);
+            mix-blend-mode: multiply;
+            transform: translate(-50%, -50%);
+            transition: transform .15s ease
+        }
+
+        #curl {
+            position: fixed;
+            z-index: 9998;
+            pointer-events: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1.5px solid var(--pink2);
+            transform: translate(-50%, -50%);
+            transition: all .35s cubic-bezier(.23, 1, .32, 1)
+        }
+
+        /* BG ORBS */
+        .orbs {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .5;
+            animation: drift linear infinite
+        }
+
+        .o1 {
+            width: 520px;
+            height: 520px;
+            background: radial-gradient(circle, #f9c8d8, transparent 70%);
+            top: -8%;
+            left: -6%;
+            animation-duration: 22s
+        }
+
+        .o2 {
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, #f4b8cc, transparent 70%);
+            top: 38%;
+            right: -8%;
+            animation-duration: 28s;
+            animation-delay: -9s
+        }
+
+        .o3 {
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, #fde0ec, transparent 70%);
+            bottom: 4%;
+            left: 28%;
+            animation-duration: 19s;
+            animation-delay: -5s
+        }
+
+        .o4 {
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, #e8a0bb, transparent 70%);
+            top: 18%;
+            left: 52%;
+            animation-duration: 24s;
+            animation-delay: -13s
+        }
+
+        @keyframes drift {
+            0% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            33% {
+                transform: translate(28px, -22px) scale(1.07)
+            }
+
+            66% {
+                transform: translate(-18px, 18px) scale(.95)
+            }
+
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+        }
+
+        /* GRID */
+        .grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-image: linear-gradient(rgba(232, 87, 122, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(232, 87, 122, .045) 1px, transparent 1px);
+            background-size: 52px 52px
+        }
+
+        /* LAYOUT */
+        .app {
+            position: relative;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 290px 1fr 268px;
+            grid-template-rows: 62px 1fr;
+            height: 100vh
+        }
+
+        /* HEADER */
+        header {
+            grid-column: 1/-1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            background: var(--glass2);
+            backdrop-filter: blur(22px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, .9), 0 4px 24px var(--shadow)
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            letter-spacing: -.5px;
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .logo-ic {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, var(--rose), var(--pink2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .85rem;
+            box-shadow: 0 4px 14px var(--shadow2);
+            animation: ipulse 3s ease-in-out infinite
+        }
+
+        @keyframes ipulse {
+
+            0%,
+            100% {
+                box-shadow: 0 4px 14px var(--shadow2)
+            }
+
+            50% {
+                box-shadow: 0 4px 24px rgba(232, 87, 122, .48)
+            }
+        }
+
+        .logo span {
+            color: var(--rose)
+        }
+
+        .hcenter {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: .7rem;
+            color: var(--text2);
+            font-weight: 500
+        }
+
+        .ldot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 8px var(--green);
+            animation: blink 1.4s ease-in-out infinite
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: .3
+            }
+        }
+
+        .hright {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .chip {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            padding: 5px 12px;
+            font-size: .7rem;
+            font-weight: 500;
+            color: var(--text2)
+        }
+
+        .chip b {
+            color: var(--rose);
+            font-weight: 700
+        }
+
+        /* PANELS */
+        .pl,
+        .pr {
+            background: var(--glass);
+            backdrop-filter: blur(26px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .pl {
+            border-right: 1px solid var(--border)
+        }
+
+        .pr {
+            border-left: 1px solid var(--border)
+        }
+
+        .psec {
+            padding: 18px 18px 12px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .plbl {
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 12px
+        }
+
+        /* BTN GROUP */
+        .btns {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .btn {
+            border: none;
+            cursor: none;
+            border-radius: 12px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: .8rem;
+            padding: 11px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: all .22s cubic-bezier(.23, 1, .32, 1);
+            letter-spacing: .15px
+        }
+
+        .bm {
+            background: linear-gradient(135deg, var(--rose), var(--pink2));
+            color: #fff;
+            box-shadow: 0 4px 18px var(--shadow2)
+        }
+
+        .bm:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(232, 87, 122, .42)
+        }
+
+        .bg2 {
+            background: var(--glass2);
+            color: var(--text2);
+            border: 1px solid var(--border)
+        }
+
+        .bg2:hover {
+            border-color: var(--pink2);
+            color: var(--rose)
+        }
+
+        /* ORDERS */
+        .oscroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px
+        }
+
+        .oscroll::-webkit-scrollbar {
+            width: 3px
+        }
+
+        .oscroll::-webkit-scrollbar-thumb {
+            background: var(--pink);
+            border-radius: 2px
+        }
+
+        .oc {
+            background: var(--glass2);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 13px;
+            cursor: none;
+            transition: all .22s cubic-bezier(.23, 1, .32, 1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: slin .5s forwards
+        }
+
+        @keyframes slin {
+            from {
+                opacity: 0;
+                transform: translateX(-10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0)
+            }
+        }
+
+        .oc::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(232, 87, 122, .07) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity .22s
+        }
+
+        .oc:hover {
+            border-color: var(--pink2);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 24px var(--shadow)
+        }
+
+        .oc:hover::after {
+            opacity: 1
+        }
+
+        .oc.active {
+            border-color: var(--rose);
+            background: linear-gradient(135deg, rgba(232, 87, 122, .09), rgba(255, 255, 255, .88));
+            box-shadow: 0 7px 24px var(--shadow), inset 0 0 0 1px var(--rose)
+        }
+
+        .ot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px
+        }
+
+        .oid {
+            font-size: .62rem;
+            font-weight: 700;
+            color: var(--rose);
+            letter-spacing: .5px
+        }
+
+        .obdg {
+            font-size: .56rem;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            padding: 2px 7px;
+            border-radius: 100px
+        }
+
+        .hot {
+            background: rgba(232, 87, 122, .1);
+            color: var(--rose);
+            border: 1px solid rgba(232, 87, 122, .22)
+        }
+
+        .ok {
+            background: rgba(52, 201, 138, .09);
+            color: var(--green);
+            border: 1px solid rgba(52, 201, 138, .18)
+        }
+
+        .onm {
+            font-size: .86rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px
+        }
+
+        .oad {
+            font-size: .7rem;
+            color: var(--text3)
+        }
+
+        .omt {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px
+        }
+
+        .om {
+            font-size: .66rem;
+            color: var(--text2);
+            display: flex;
+            align-items: center;
+            gap: 3px
+        }
+
+        /* STATS */
+        .sgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            padding: 12px;
+            border-top: 1px solid var(--border)
+        }
+
+        .sb {
+            background: var(--glass2);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 11px;
+            text-align: center
+        }
+
+        .sv {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--rose)
+        }
+
+        .sl {
+            font-size: .6rem;
+            color: var(--text3);
+            margin-top: 2px
+        }
+
+        /* MAP */
+        .mw {
+            position: relative;
+            overflow: hidden
+        }
+
+        #rc {
+            display: block;
+            width: 100%;
+            height: 100%
+        }
+
+        .mchip {
+            position: absolute;
+            background: var(--glass2);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 7px 13px;
+            font-size: .68rem;
+            font-weight: 500;
+            color: var(--text2);
+            pointer-events: none;
+            box-shadow: 0 4px 16px var(--shadow)
+        }
+
+        .mchip span {
+            color: var(--rose);
+            font-weight: 700
+        }
+
+        .mtl {
+            top: 16px;
+            left: 16px
+        }
+
+        .mtr {
+            top: 16px;
+            right: 16px
+        }
+
+        /* RIGHT PANEL */
+        .rhero {
+            padding: 20px 16px 16px;
+            border-bottom: 1px solid var(--border);
+            text-align: center
+        }
+
+        .rhtit {
+            font-family: 'Syne', sans-serif;
+            font-size: .65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text3);
+            margin-bottom: 5px
+        }
+
+        .rbig {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--rose);
+            line-height: 1
+        }
+
+        .runit {
+            font-size: .8rem;
+            color: var(--text3);
+            font-weight: 400;
+            margin-top: 2px
+        }
+
+        .rstats {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px;
+            flex: 1
+        }
+
+        .rs {
+            background: var(--glass2);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .rsi {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0
+        }
+
+        .rsi-p {
+            background: linear-gradient(135deg, rgba(232, 87, 122, .13), rgba(244, 167, 192, .07))
+        }
+
+        .rsi-g {
+            background: linear-gradient(135deg, rgba(52, 201, 138, .13), rgba(52, 201, 138, .04))
+        }
+
+        .rsi-b {
+            background: linear-gradient(135deg, rgba(106, 180, 245, .13), rgba(106, 180, 245, .04))
+        }
+
+        .rsv {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text)
+        }
+
+        .rsl {
+            font-size: .65rem;
+            color: var(--text3);
+            margin-top: 1px
+        }
+
+        .ainfo {
+            margin: 0 16px 14px;
+            background: linear-gradient(135deg, rgba(232, 87, 122, .07), rgba(244, 167, 192, .04));
+            border: 1px solid var(--border2);
+            border-radius: 13px;
+            padding: 13px;
+            text-align: center
+        }
+
+        .an {
+            font-size: .68rem;
+            font-weight: 700;
+            color: var(--rose);
+            letter-spacing: .4px
+        }
+
+        .ad {
+            font-size: .63rem;
+            color: var(--text3);
+            margin-top: 3px;
+            line-height: 1.55
+        }
+
+        .legw {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border)
+        }
+
+        .lgi {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            margin-top: 8px
+        }
+
+        .li {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: .7rem;
+            color: var(--text2)
+        }
+
+        .ld {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0
+        }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            z-index: 9999;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--glass2);
+            backdrop-filter: blur(22px);
+            border: 1px solid var(--border2);
+            border-radius: 15px;
+            padding: 11px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 32px var(--shadow2);
+            transition: transform .4s cubic-bezier(.175, .885, .32, 1.275), opacity .3s;
+            opacity: 0;
+            min-width: 240px
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1
+        }
+
+        .tt {
+            font-size: .78rem;
+            color: var(--text)
+        }
+
+        .tt b {
+            color: var(--rose);
+            display: block;
+            font-size: .82rem;
+            margin-bottom: 1px
+        }
+
+        /* FADE IN */
+        .fu {
+            opacity: 0;
+            animation: fuA .6s forwards
+        }
+
+        @keyframes fuA {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .d1 {
+            animation-delay: .05s
+        }
+
+        .d2 {
+            animation-delay: .12s
+        }
+
+        .d3 {
+            animation-delay: .19s
+        }
+
+        .d4 {
+            animation-delay: .26s
+        }
+
+        .d5 {
+            animation-delay: .33s
+        }
+
+        .d6 {
+            animation-delay: .4s
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="cur"></div>
+    <div id="curl"></div>
+
+    <div class="orbs">
+        <div class="orb o1"></div>
+        <div class="orb o2"></div>
+        <div class="orb o3"></div>
+        <div class="orb o4"></div>
+    </div>
+    <div class="grid"></div>
+
+    <div class="app">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo fu d1">
+                <div class="logo-ic">🛵</div>
+                Food<span>X</span>
+            </div>
+            <div class="hcenter fu d2">
+                <div class="ldot"></div>Live Routing · Chennai Metro
+            </div>
+            <div class="hright fu d3">
+                <div class="chip">Dijkstra · TSP</div>
+                <div class="chip">Orders: <b id="hc">0</b></div>
+            </div>
+        </header>
+
+        <!-- LEFT -->
+        <aside class="pl">
+            <div class="psec">
+                <div class="plbl">Delivery Orders</div>
+            </div>
+            <div class="btns">
+                <button class="btn bm" id="findBtn">⚡ Compute Route</button>
+                <button class="btn bg2" id="resetBtn">↺ Reset</button>
+            </div>
+            <div class="oscroll" id="ol"></div>
+            <div class="sgrid">
+                <div class="sb">
+                    <div class="sv" id="s1">0</div>
+                    <div class="sl">km saved</div>
+                </div>
+                <div class="sb">
+                    <div class="sv" id="s2">0</div>
+                    <div class="sl">min saved</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAP -->
+        <div class="mw">
+            <div class="mchip mtl">Zone · <span>Chennai Metro</span></div>
+            <div class="mchip mtr" id="ac">Status · <span>Ready</span></div>
+            <canvas id="rc"></canvas>
+        </div>
+
+        <!-- RIGHT -->
+        <aside class="pr">
+            <div class="rhero fu d4">
+                <div class="rhtit">Total Distance</div>
+                <div class="rbig" id="rd">—</div>
+                <div class="runit">kilometres</div>
+            </div>
+            <div class="rstats">
+                <div class="rs fu d4">
+                    <div class="rsi rsi-p">⏱</div>
+                    <div>
+                        <div class="rsv" id="rt">—</div>
+                        <div class="rsl">Estimated Time</div>
+                    </div>
+                </div>
+                <div class="rs fu d5">
+                    <div class="rsi rsi-g">📦</div>
+                    <div>
+                        <div class="rsv" id="rsp">—</div>
+                        <div class="rsl">Delivery Stops</div>
+                    </div>
+                </div>
+                <div class="rs fu d6">
+                    <div class="rsi rsi-b">🔥</div>
+                    <div>
+                        <div class="rsv" id="ru">—</div>
+                        <div class="rsl">Urgent Orders</div>
+                    </div>
+                </div>
+            </div>
+            <div class="ainfo fu d6">
+                <div class="an">Dijkstra · Nearest Neighbor TSP</div>
+                <div class="ad">Shortest path + multi-stop<br>optimization in real time</div>
+            </div>
+            <div class="legw fu d6">
+                <div class="plbl">Legend</div>
+                <div class="lgi">
+                    <div class="li">
+                        <div class="ld" style="background:#e8567a;box-shadow:0 0 7px rgba(232,86,122,.55)"></div>FoodX
+                        Hub
+                    </div>
+                    <div class="li">
+                        <div class="ld" style="background:#f4a7c0;box-shadow:0 0 7px rgba(244,167,192,.45)"></div>
+                        Restaurant
+                    </div>
+                    <div class="li">
+                        <div class="ld" style="background:#f5a623;box-shadow:0 0 7px rgba(245,166,35,.45)"></div>
+                        Delivery Stop
+                    </div>
+                    <div class="li">
+                        <div class="ld" style="background:#e8567a;border-radius:2px;width:18px;height:3px"></div>Optimal
+                        Route
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <div class="toast" id="toast">
+        <span style="font-size:1.25rem" id="tico">✨</span>
+        <div class="tt"><b id="ttl">FoodX</b><span id="tmg"></span></div>
+    </div>
+
+    <script>
+        // CURSOR
+        const cur = document.getElementById('cur'), curl = document.getElementById('curl');
+        let mx = 0, my = 0, rx = 0, ry = 0;
+        document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx + 'px'; cur.style.top = my + 'px' });
+        (function lr() { rx += (mx - rx) * .12; ry += (my - ry) * .12; curl.style.left = rx + 'px'; curl.style.top = ry + 'px'; requestAnimationFrame(lr) })();
+        document.querySelectorAll('button,.oc').forEach(el => {
+            el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(1.9)'; curl.style.transform = 'translate(-50%,-50%) scale(.55)' });
+            el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; curl.style.transform = 'translate(-50%,-50%) scale(1)' });
+        });
+
+        // DATA
+        const ORDERS = [
+            { id: '#FX-001', name: 'Tandoori Hut', addr: 'Anna Nagar', urgent: true, items: 3, rest: 'r1', dest: 'n1' },
+            { id: '#FX-002', name: 'Dosa Palace', addr: 'T. Nagar', urgent: false, items: 2, rest: 'r2', dest: 'n2' },
+            { id: '#FX-003', name: 'Biryani Bros', addr: 'Adyar', urgent: true, items: 5, rest: 'r3', dest: 'n3' },
+            { id: '#FX-004', name: 'Noodle Street', addr: 'Velachery', urgent: false, items: 1, rest: 'r4', dest: 'n4' },
+            { id: '#FX-005', name: 'Rolls & Wraps', addr: 'Porur', urgent: false, items: 4, rest: 'r5', dest: 'n5' },
+            { id: '#FX-006', name: 'Cheesy Pizza', addr: 'Chromepet', urgent: true, items: 2, rest: 'r6', dest: 'n6' },
+        ];
+        const BASE = {
+            depot: { x: .50, y: .44, label: 'FoodX Hub', type: 'depot' },
+            n1: { x: .20, y: .20, label: 'Anna Nagar', type: 'stop' },
+            n2: { x: .47, y: .30, label: 'T. Nagar', type: 'stop' },
+            n3: { x: .70, y: .62, label: 'Adyar', type: 'stop' },
+            n4: { x: .56, y: .76, label: 'Velachery', type: 'stop' },
+            n5: { x: .16, y: .66, label: 'Porur', type: 'stop' },
+            n6: { x: .80, y: .36, label: 'Chromepet', type: 'stop' },
+            r1: { x: .30, y: .28, label: 'Tandoori', type: 'rest' },
+            r2: { x: .37, y: .54, label: 'Dosa', type: 'rest' },
+            r3: { x: .60, y: .50, label: 'Biryani', type: 'rest' },
+            r4: { x: .44, y: .68, label: 'Noodle', type: 'rest' },
+            r5: { x: .24, y: .54, label: 'Rolls', type: 'rest' },
+            r6: { x: .73, y: .26, label: 'Pizza', type: 'rest' },
+        };
+        const EDGES = [
+            ['depot', 'n1'], ['depot', 'n2'], ['depot', 'r1'], ['depot', 'r2'], ['depot', 'r5'],
+            ['n1', 'r1'], ['n1', 'n2'], ['r1', 'r2'], ['r2', 'n2'], ['r2', 'n3'],
+            ['n2', 'n3'], ['n2', 'r3'], ['r3', 'n3'], ['n3', 'n4'], ['r3', 'r4'],
+            ['n4', 'r4'], ['r4', 'n5'], ['n5', 'r5'], ['r5', 'n4'], ['r5', 'depot'],
+            ['n3', 'n6'], ['n6', 'r6'], ['r6', 'depot'], ['r6', 'n2'], ['n1', 'r5'],
+        ];
+
+        // CANVAS
+        const canvas = document.getElementById('rc'), ctx = canvas.getContext('2d');
+        let W, H, nodes = {};
+        let route = null, rAnim = false, aProg = 0, rT = 0;
+        let sel = new Set(), tick = 0;
+
+        function resize() {
+            const p = canvas.parentElement;
+            W = p.clientWidth; H = p.clientHeight;
+            canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
+            canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+            ctx.scale(devicePixelRatio, devicePixelRatio);
+            buildN(); draw();
+        }
+        window.addEventListener('resize', resize);
+
+        function buildN() {
+            const px = 68, py = 52;
+            for (const [k, v] of Object.entries(BASE)) nodes[k] = { ...v, px: px + v.x * (W - px * 2), py: py + v.y * (H - py * 2) };
+        }
+
+        // DRAW
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            drawAllEdges();
+            if (route && route.length > 1) drawRoute();
+            for (const [k, n] of Object.entries(nodes)) drawNode(n, k);
+            if (route && route.length > 1 && !rAnim) drawRider();
+        }
+
+        function drawAllEdges() {
+            for (const [a, b] of EDGES) {
+                const na = nodes[a], nb = nodes[b];
+                ctx.beginPath(); ctx.moveTo(na.px, na.py); ctx.lineTo(nb.px, nb.py);
+                ctx.strokeStyle = 'rgba(244,167,192,.2)'; ctx.lineWidth = 1.2; ctx.setLineDash([]); ctx.stroke();
+            }
+        }
+
+        function drawRoute() {
+            const pts = route.map(k => nodes[k]);
+            const total = pts.length - 1;
+            const drawn = rAnim ? Math.floor(aProg * total) : total;
+            for (let i = 0; i < drawn; i++) {
+                const a = pts[i], b = pts[i + 1];
+                // outer glow
+                ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py);
+                ctx.strokeStyle = 'rgba(232,87,122,.16)'; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.stroke();
+                // mid glow
+                ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py);
+                ctx.strokeStyle = 'rgba(232,87,122,.22)'; ctx.lineWidth = 6; ctx.stroke();
+                // core
+                const g = ctx.createLinearGradient(a.px, a.py, b.px, b.py);
+                g.addColorStop(0, '#e8567a'); g.addColorStop(1, '#f4a7c0');
+                ctx.beginPath(); ctx.moveTo(a.px, a.py); ctx.lineTo(b.px, b.py);
+                ctx.strokeStyle = g; ctx.lineWidth = 2.5; ctx.stroke();
+                // arrow mid
+                drawArrow(a, b);
+            }
+            // partial last seg
+            if (rAnim && drawn < total) {
+                const fr = (aProg * total) % 1, a = pts[drawn], b = pts[drawn + 1];
+                ctx.beginPath(); ctx.moveTo(a.px, a.py);
+                ctx.lineTo(a.px + (b.px - a.px) * fr, a.py + (b.py - a.py) * fr);
+                ctx.strokeStyle = 'rgba(232,87,122,.85)'; ctx.lineWidth = 2.5; ctx.stroke();
+            }
+            // step labels
+            for (let i = 1; i < drawn && i < pts.length; i++) {
+                const p = pts[i];
+                ctx.beginPath(); ctx.arc(p.px, p.py, 15, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(232,87,122,.13)'; ctx.fill();
+                ctx.fillStyle = '#e8567a'; ctx.font = 'bold 9px Outfit';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(i, p.px, p.py);
+            }
+        }
+
+        function drawArrow(a, b) {
+            const ang = Math.atan2(b.py - a.py, b.px - a.px);
+            const mx = (a.px + b.px) / 2, my = (a.py + b.py) / 2, s = 6;
+            ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s / 2); ctx.lineTo(-s, s / 2);
+            ctx.closePath(); ctx.fillStyle = 'rgba(232,87,122,.7)'; ctx.fill();
+            ctx.restore();
+        }
+
+        function drawNode(n, k) {
+            const onR = route && route.includes(k);
+            let color, size;
+            if (n.type === 'depot') { color = '#e8567a'; size = 15 }
+            else if (n.type === 'rest') { color = '#f4a7c0'; size = 10 }
+            else { color = '#f5a623'; size = 10 }
+            if (!onR && k !== 'depot') { color += '5a'; size *= .78 }
+
+            // depot pulse ring
+            if (k === 'depot') {
+                const pr = size + 7 + Math.sin(tick * .04) * 2.5;
+                ctx.beginPath(); ctx.arc(n.px, n.py, pr, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(232,87,122,.22)'; ctx.lineWidth = 1.5; ctx.stroke();
+                const pr2 = size + 14 + Math.sin(tick * .04) * 2.5;
+                ctx.beginPath(); ctx.arc(n.px, n.py, pr2, 0, Math.PI * 2);
+                ctx.strokeStyle = 'rgba(232,87,122,.09)'; ctx.lineWidth = 1; ctx.stroke();
+            }
+
+            // glow
+            if (onR || k === 'depot') {
+                const grd = ctx.createRadialGradient(n.px, n.py, 0, n.px, n.py, size + 13);
+                grd.addColorStop(0, color.slice(0, 7) + '2e'); grd.addColorStop(1, 'transparent');
+                ctx.beginPath(); ctx.arc(n.px, n.py, size + 13, 0, Math.PI * 2); ctx.fillStyle = grd; ctx.fill();
+            }
+
+            ctx.shadowColor = color.slice(0, 7) + (onR ? '55' : '22');
+            ctx.shadowBlur = onR ? 10 : 4;
+            ctx.beginPath(); ctx.arc(n.px, n.py, size, 0, Math.PI * 2);
+            ctx.fillStyle = color.slice(0, 7); ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 1.8; ctx.stroke();
+            ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+
+            // label
+            if (onR || k === 'depot') {
+                ctx.font = `500 ${k === 'depot' ? 11 : 10}px Outfit`;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+                const lbl = n.label, tw = ctx.measureText(lbl).width, ly = n.py + size + 5;
+                ctx.fillStyle = 'rgba(253,240,244,.94)';
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(n.px - tw / 2 - 6, ly - 2, tw + 12, 17, 4);
+                else ctx.rect(n.px - tw / 2 - 6, ly - 2, tw + 12, 17);
+                ctx.fill();
+                ctx.fillStyle = k === 'depot' ? '#e8567a' : '#7a4a5e';
+                ctx.fillText(lbl, n.px, ly);
+            }
+        }
+
+        function drawRider() {
+            if (!route || route.length < 2) return;
+            const pts = route.map(k => nodes[k]);
+            const total = pts.length - 1;
+            const seg = Math.floor(rT) % total, fr = rT % 1;
+            const a = pts[seg], b = pts[(seg + 1) % pts.length];
+            if (!a || !b) return;
+            const x = a.px + (b.px - a.px) * fr, y = a.py + (b.py - a.py) * fr;
+            const grd = ctx.createRadialGradient(x, y, 0, x, y, 22);
+            grd.addColorStop(0, 'rgba(232,87,122,.38)'); grd.addColorStop(1, 'transparent');
+            ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fillStyle = grd; ctx.fill();
+            ctx.shadowColor = 'rgba(232,87,122,.6)'; ctx.shadowBlur = 16;
+            ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2);
+            ctx.fillStyle = '#e8567a'; ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.font = '11px serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🛵', x, y);
+        }
+
+        // LOOP
+        let last = 0;
+        function loop(ts) {
+            const dt = ts - last; last = ts; tick++;
+            if (rAnim) { aProg += dt / 2300; if (aProg >= 1) { aProg = 1; rAnim = false; toast('✨', 'Route Ready!', 'Optimal path computed. Rider dispatched.') } }
+            if (route && route.length > 1 && !rAnim) { rT += dt / 3400; if (rT >= route.length - 1) rT = 0 }
+            draw(); requestAnimationFrame(loop);
+        }
+
+        // ALGO
+        function bG() { const g = {}; for (const [a, b] of EDGES) { if (!g[a]) g[a] = []; if (!g[b]) g[b] = []; g[a].push(b); g[b].push(a) } return g }
+        function dst(a, b) { return Math.hypot(nodes[a].px - nodes[b].px, nodes[a].py - nodes[b].py) }
+        function dijkstra(s, e, g) {
+            const d = {}, pr = {}, vi = new Set();
+            for (const k of Object.keys(nodes)) d[k] = Infinity;
+            d[s] = 0; const pq = [[0, s]];
+            while (pq.length) {
+                pq.sort((a, b) => a[0] - b[0]); const [cd, u] = pq.shift();
+                if (vi.has(u)) continue; vi.add(u); if (u === e) break;
+                for (const v of (g[u] || [])) { const alt = cd + dst(u, v); if (alt < d[v]) { d[v] = alt; pr[v] = u; pq.push([alt, v]) } }
+            }
+            const path = []; let c = e; while (c) { path.unshift(c); c = pr[c] }
+            return path.length > 1 ? path : [s, e];
+        }
+        function computeRoute(ids) {
+            const g = bG(), mid = [];
+            for (const id of ids) { const o = ORDERS.find(x => x.id === id); if (o) { mid.push(o.rest, o.dest) } }
+            const vi = new Set(), tour = ['depot']; let cur = 'depot';
+            while (vi.size < mid.length) {
+                let best = null, bestD = Infinity;
+                for (const t of mid) { if (!vi.has(t)) { const d2 = dst(cur, t); if (d2 < bestD) { bestD = d2; best = t } } }
+                if (!best) break; vi.add(best); tour.push(best); cur = best;
+            }
+            tour.push('depot');
+            const full = [];
+            for (let i = 0; i < tour.length - 1; i++) { const seg = dijkstra(tour[i], tour[i + 1], g); if (i > 0) seg.shift(); full.push(...seg) }
+            return full;
+        }
+
+        // ORDERS LIST
+        function renderOrders() {
+            const list = document.getElementById('ol'); list.innerHTML = '';
+            ORDERS.forEach((o, i) => {
+                const d = document.createElement('div');
+                d.className = 'oc'; d.style.animationDelay = (i * .07) + 's'; d.dataset.id = o.id;
+                d.innerHTML = `<div class="ot"><span class="oid">${o.id}</span><span class="obdg ${o.urgent ? 'hot' : 'ok'}">${o.urgent ? 'Urgent' : 'On Time'}</span></div>
+    <div class="onm">${o.name}</div><div class="oad">📍 ${o.addr}</div>
+    <div class="omt"><span class="om">📦 ${o.items} items</span>${o.urgent ? '<span class="om" style="margin-left:auto;color:var(--rose);font-weight:700">🔥 Rush</span>' : ''}</div>`;
+                d.addEventListener('click', () => { sel.has(o.id) ? sel.delete(o.id) : sel.add(o.id); d.classList.toggle('active'); document.getElementById('hc').textContent = sel.size });
+                list.appendChild(d);
+            });
+        }
+
+        // CONTROLS
+        document.getElementById('findBtn').addEventListener('click', () => {
+            if (!sel.size) { toast('⚠️', 'No Orders', 'Tap order cards to select them.'); return }
+            route = computeRoute([...sel]); rAnim = true; aProg = 0; rT = 0;
+            let tp = 0; for (let i = 0; i < route.length - 1; i++)tp += dst(route[i], route[i + 1]);
+            const km = (tp / Math.min(W, H) * 11).toFixed(1), mins = Math.round(parseFloat(km) * 3.8);
+            document.getElementById('rd').textContent = km;
+            document.getElementById('rt').textContent = mins + ' min';
+            document.getElementById('rsp').textContent = sel.size * 2 + ' stops';
+            document.getElementById('ru').textContent = [...sel].filter(id => ORDERS.find(o => o.id === id)?.urgent).length;
+            document.getElementById('s1').textContent = (km * .28).toFixed(1);
+            document.getElementById('s2').textContent = Math.round(mins * .22);
+            document.getElementById('ac').innerHTML = 'Status · <span>Running…</span>';
+            setTimeout(() => { document.getElementById('ac').innerHTML = 'Status · <span>Optimized ✓</span>' }, 2400);
+        });
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            route = null; rAnim = false; aProg = 0; rT = 0; sel.clear();
+            document.querySelectorAll('.oc').forEach(c => c.classList.remove('active'));
+            document.getElementById('hc').textContent = 0;
+            ['rd', 'rt', 'rsp', 'ru'].forEach(id => document.getElementById(id).textContent = '—');
+            document.getElementById('s1').textContent = '0'; document.getElementById('s2').textContent = '0';
+            document.getElementById('ac').innerHTML = 'Status · <span>Ready</span>';
+        });
+
+        // TOAST
+        let tt;
+        function toast(icon, title, msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('tico').textContent = icon;
+            document.getElementById('ttl').textContent = title;
+            document.getElementById('tmg').textContent = msg;
+            t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        // INIT
+        renderOrders(); resize();
+        setTimeout(() => toast('🛵', 'Welcome to FoodX', 'Select orders, then hit Compute Route.'), 900);
+        requestAnimationFrame(loop);
+    </script>
+</body>
+
+</html>
